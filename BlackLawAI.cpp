@@ -1,3 +1,6 @@
+#define VOICE_AGENT_IMPLEMENTATION
+#include "VoiceAgent/VoiceAgent.h"
+
 #include <iostream>
 #include <string>
 #include <vector>
@@ -696,7 +699,8 @@ public:
 
 } // namespace BlackLawAI9
 
-int main() {
+int main(int argc, char** argv) {
+    { int va = voice_agent::Main(argc, argv); if (va >= 0) return va; }
     BlackLawAI9::BlackLawAI9Engine engine;
     engine.run();
 
